@@ -12,6 +12,14 @@ The model is XGBoost on the [Bank Account Fraud
 (NeurIPS 2022)](https://www.kaggle.com/datasets/sgpjesus/bank-account-fraud-dataset-neurips-2022)
 tabular dataset, exported to ONNX.
 
+## Quick Start
+To start the server
+```bash
+git clone https://github.com/nls-forev/FraudGuard.git
+cd FraudGuard
+uv run --no-default-groups uvicorn src.api.app:app
+```
+
 ## Architecture
 
 ```mermaid
@@ -133,17 +141,19 @@ Dockerfile          slim serving image (uv, serving deps only, ~no training libs
 ```
 
 ## Running locally
+- 1-3 Commands are only for training.
 
 ```bash
-uv sync                          # everything (training + dev groups)
-uv run dvc pull                  # data + artifacts from S3
-uv run dvc repro                 # full training pipeline
-uv run uvicorn src.api.app:app   # serve (downloads champion from S3)
+uv sync                                                 # everything (training + dev groups)
+uv run dvc pull                                         # data + artifacts from S3
+uv run dvc repro                                        # full training pipeline
+uv run --no-default-groups uvicorn src.api.app:app      # serve, loads local model under model/
 ```
 
 Environment needed (`.env` locally, task-def secrets in ECS): `CONNECTION_URL`
 for MongoDB Atlas, `REDIS_URL` (defaults to localhost), and AWS credentials
-with S3 read.
+with S3 read, AWS is only needed for this part.
+
 
 ## Design decisions
 
