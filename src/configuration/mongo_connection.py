@@ -1,12 +1,12 @@
 import os
-import pymongo
-import certifi
 
+import certifi
+import pymongo
 from dotenv import load_dotenv
 from from_root import from_root
-from src.logger import logging
 
 from src.constants import DATABASE_NAME
+from src.logger import logging
 
 load_dotenv(from_root() / ".env")
 

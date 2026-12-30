@@ -1,13 +1,9 @@
 import json
 import tempfile
-import boto3
-
-from src.logger import logging
-
 from pathlib import Path
 
+import boto3
 from botocore.exceptions import ClientError
-
 
 from src.constants import (
     BUCKET_NAME,
@@ -16,13 +12,14 @@ from src.constants import (
     CHAMPION_LATEST_PREPROCESSOR_PATH,
     CHAMPION_LATEST_REFERENCE_PATH,
     MODEL_PACKAGE_GROUP_NAME,
+    MODEL_TAR_FILE_NAME,
+    MODEL_TRAINER_METRICS_FILE_PATH,
+    PREPROCESSOR_FILE_NAME,
     SAGEMAKER_INSTANCE_TYPE,
     SAGEMAKER_ROLE_ARN,
     SAGEMAKER_TRITON_VERSION,
-    MODEL_TAR_FILE_NAME,
-    PREPROCESSOR_FILE_NAME,
-    MODEL_TRAINER_METRICS_FILE_PATH,
 )
+from src.logger import logging
 
 
 class BucketOperations:

@@ -1,20 +1,18 @@
 import json
-import numpy as np
-import pandas as pd
-
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+
+import numpy as np
+import pandas as pd
 from fastapi import FastAPI, Request
 
-from src.utils.model_loader import load_champion_bundle
-from src.utils.main_utils import read_yaml_file
-from src.utils.feature_engineering import clean_baf_dataframe
+from src.api.schema import PredictionResponse, Transaction
+from src.constants import REDIS_PREDICTIONS_KEY, SCHEMA_FILE_PATH
 from src.data_access.redis_client import get_redis_client
 from src.logger import logging
-
-from src.constants import SCHEMA_FILE_PATH, REDIS_PREDICTIONS_KEY
-
-from src.api.schema import Transaction, PredictionResponse
+from src.utils.feature_engineering import clean_baf_dataframe
+from src.utils.main_utils import read_yaml_file
+from src.utils.model_loader import load_champion_bundle
 
 
 @asynccontextmanager
